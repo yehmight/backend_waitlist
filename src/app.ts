@@ -16,6 +16,9 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
+app.set('trust proxy', 1); // Trust first proxy for rate limiting
+
+
 // CORS – allow only specific origins
 const allowedOrigins = [process.env.BASE_URL || "http://localhost:3000"];
 app.use(
